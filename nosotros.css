@@ -1,0 +1,561 @@
+/* Estilos específicos para la página Nosotros */
+
+
+/* Variables reutilizadas para coherencia */
+
+:root {
+    --primary-color: #6a0dad;
+    --secondary-color: #8a2be2;
+    --accent-color: #ff6b35;
+    --text-color: #333;
+    --light-text: #666;
+    --background-color: #f8f9fa;
+    --white: #ffffff;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+/* Hero Section */
+
+.about-hero {
+    position: relative;
+    background: linear-gradient(135deg, rgba(106, 13, 173, 0.9), rgba(138, 43, 226, 0.7)), url('https://source.unsplash.com/1600x900/?children,education');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    color: var(--white);
+    padding: 150px 0 100px;
+    text-align: center;
+    overflow: hidden;
+}
+
+.about-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 0;
+}
+
+.about-hero .container {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeSlideUp 1s ease forwards;
+}
+
+.about-hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    text-shadow: 3px 3px 10px rgba(0, 0, 0, 0.5);
+    margin-bottom: 1rem;
+}
+
+.about-hero p {
+    font-size: 1.3rem;
+    max-width: 700px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 1.5s ease forwards 0.5s;
+}
+
+
+/* About Intro Section */
+
+.about-intro {
+    padding: 100px 0;
+    background: linear-gradient(to bottom, var(--background-color), var(--white));
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    color: var(--light-text);
+    margin-bottom: 1rem;
+    line-height: 1.8;
+    position: relative;
+    padding-left: 20px;
+}
+
+.about-content p::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-size: 1.5rem;
+}
+
+.about-image {
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.5s ease;
+}
+
+.about-image:hover {
+    transform: scale(1.05);
+}
+
+.about-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: filter 0.3s ease;
+}
+
+.about-image:hover img {
+    filter: brightness(1.1);
+}
+
+
+/* Vision and Mission Section */
+
+.vision-mission {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--accent-color);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+.vision-mission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.vision-card,
+.mission-card {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+    transition: transform 0.5s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+.vision-card {
+    animation: slideUp 1s ease forwards 0.2s;
+}
+
+.mission-card {
+    animation: slideUp 1s ease forwards 0.4s;
+}
+
+.vision-card:hover,
+.mission-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.vision-card::before,
+.mission-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(to right, var(--accent-color), var(--secondary-color));
+    z-index: 1;
+}
+
+.card-icon {
+    font-size: 3rem;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.vision-card:hover .card-icon,
+.mission-card:hover .card-icon {
+    transform: scale(1.2);
+}
+
+.vision-card h3,
+.mission-card h3 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+}
+
+.vision-card p,
+.mission-card p {
+    color: var(--light-text);
+    line-height: 1.7;
+}
+
+
+/* Objectives Section */
+
+.objectives {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+}
+
+.objectives .section-title {
+    color: var(--white);
+}
+
+.objectives .section-title::after {
+    background: var(--accent-color);
+}
+
+.objectives-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.objective-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 40px;
+    transition: transform 0.5s ease, background 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+.objective-card:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.objective-card:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.objective-card:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+.objective-card:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.objective-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.objective-number::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+.objective-card p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+}
+
+
+/* Team Section */
+
+.team-section {
+    padding: 100px 0;
+    background: var(--background-color);
+}
+
+.team-section p {
+    font-size: 1.1rem;
+    color: var(--light-text);
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0 auto 20px;
+}
+
+.team-image-container {
+    text-align: center;
+    margin: 50px 0;
+    opacity: 0;
+    transform: scale(0.95);
+    animation: zoomIn 1s ease forwards;
+}
+
+.team-image {
+    max-width: 100%;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+    transition: transform 0.5s ease;
+}
+
+.team-image:hover {
+    transform: scale(1.03);
+}
+
+
+/* History Section */
+
+.history-section {
+    padding: 100px 0;
+    background: var(--white);
+}
+
+.history-content {
+    margin-top: 50px;
+}
+
+.history-timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.history-timeline::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+.timeline-item {
+    padding: 20px 40px;
+    position: relative;
+    width: 50%;
+    opacity: 0;
+    animation: slideIn 1s ease forwards;
+}
+
+.timeline-item:nth-child(odd) {
+    animation-delay: 0.2s;
+}
+
+.timeline-item:nth-child(even) {
+    animation-delay: 0.4s;
+}
+
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background: var(--white);
+    border: 4px solid var(--accent-color);
+    top: 25px;
+    border-radius: 50%;
+    z-index: 1;
+    transition: transform 0.3s ease;
+}
+
+.timeline-item:hover::after {
+    transform: scale(1.2);
+}
+
+.left {
+    left: 0;
+}
+
+.right {
+    left: 50%;
+}
+
+.left::after {
+    right: -12px;
+}
+
+.right::after {
+    left: -12px;
+}
+
+.timeline-content {
+    padding: 25px 35px;
+    background: var(--white);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    position: relative;
+    transition: background 0.3s ease;
+}
+
+.timeline-content:hover {
+    background: var(--background-color);
+}
+
+.timeline-year {
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.timeline-content p {
+    color: var(--light-text);
+    line-height: 1.7;
+}
+
+
+/* Animations */
+
+@keyframes fadeSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 992px) {
+    .about-hero {
+        padding: 100px 0 60px;
+        background-attachment: scroll;
+    }
+    .about-hero h1 {
+        font-size: 2.2rem;
+    }
+    .about-hero p {
+        font-size: 1.1rem;
+    }
+    .about-grid,
+    .vision-mission-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .about-image {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    .section-title {
+        font-size: 2rem;
+    }
+    .vision-card h3,
+    .mission-card h3 {
+        font-size: 1.6rem;
+    }
+    .history-timeline::before {
+        left: 31px;
+    }
+    .timeline-item {
+        width: 100%;
+        padding-left: 70px;
+        padding-right: 25px;
+    }
+    .timeline-item::after {
+        left: 21px;
+    }
+    .left::after,
+    .right::after {
+        left: 21px;
+    }
+    .right {
+        left: 0%;
+    }
+}
+
+@media (max-width: 576px) {
+    .about-hero h1 {
+        font-size: 1.8rem;
+    }
+    .about-hero p {
+        font-size: 1rem;
+    }
+    .about-intro,
+    .vision-mission,
+    .objectives,
+    .team-section,
+    .history-section {
+        padding: 60px 0;
+    }
+    .objective-card {
+        padding: 30px;
+    }
+    .objective-number {
+        font-size: 2rem;
+    }
+}
